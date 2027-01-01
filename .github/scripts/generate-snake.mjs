@@ -1,6 +1,3 @@
-// Generates a 100% inside-the-grid contribution snake SVG (dark & light themes).
-// Zero dependencies. Strictly traverses all 53x7 cells via a serpentine path so the
-// snake never leaves the grid and is never clipped.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -13,13 +10,13 @@ const THEMES = {
   dark: {
     c0: '#15203a', c1: '#0d1426', border: '#7dd3fc', borderOp: 0.17,
     dots: ['#1c2742', '#1e3a5f', '#2563eb', '#60a5fa', '#bae6fd'],
-    snake: ['#e0f2fe', '#7dd3fc', '#38bdf8', '#0ea5e9', '#0284c7'],
+    snake: ['#61fff3', '#48caff', '#668aff', '#9565ff', '#bc82ff'],
     label: '#64748b',
   },
   light: {
     c0: '#ffffff', c1: '#eef4ff', border: '#2563eb', borderOp: 0.16,
     dots: ['#e3eaf6', '#bfdbfe', '#93c5fd', '#60a5fa', '#2563eb'],
-    snake: ['#1d4ed8', '#2563eb', '#3b82f6', '#60a5fa', '#93c5fd'],
+    snake: ['#00af80', '#00ad9d', '#009fc0', '#148cd6', '#4275df'],
     label: '#64748b',
   },
 };
@@ -30,7 +27,7 @@ async function fetchCalendar() {
     method: 'POST',
     headers: { Authorization: `bearer ${TOKEN}`, 'Content-Type': 'application/json', 'User-Agent': 'profile-snake' },
     body: JSON.stringify({
-      query: `query($login:String!){ user(login:$login){ contributionsCollection{ contributionCalendar{ weeks{ contributionDays{ contributionLevel } } } } } }`,
+      query: `query($login:String!){ user(login:$login){ contributionsCollection{ contributionCalendar{ weeks{ contributionDays{ weekday contributionLevel } } } } } }`,
       variables: { login: LOGIN },
     }),
   });
@@ -52,95 +49,128 @@ const PAD_BOT = 24;
 const W = PAD_X * 2 + COLS * CELL;
 const H = PAD_TOP + ROWS * CELL + PAD_BOT;
 
-// Build serpentine path strictly inside [0..COLS-1] x [0..ROWS-1]
-const pathPts = [];
-for (let r = 0; r < ROWS; r++) {
-  if (r % 2 === 0) {
-    for (let c = 0; c < COLS; c++) pathPts.push([c, r]);
-  } else {
-    for (let c = COLS - 1; c >= 0; c--) pathPts.push([c, r]);
+
+const food = new Map();
+weeks.forEach(({ contributionDays }, x) => {
+  for (const day of contributionDays) {
+    const level = LEVEL[day.contributionLevel];
+    if (level) food.set(day.weekday * COLS + x, level);
   }
-}
+});
 
-function render(themeName) {
-  const th = THEMES[themeName];
-  const N = pathPts.length;
-  const dur = 28; // seconds per full loop
-
-  // Map each (c, r) to its index along the serpentine path so cells get eaten on contact
-  const visitIdx = new Map();
-  pathPts.forEach(([c, r], i) => visitIdx.set(`${c},${r}`, i));
-
-  let gridRects = '';
-  for (let c = 0; c < COLS; c++) {
-    const days = weeks[c].contributionDays;
-    for (let r = 0; r < days.length; r++) {
-      const lv = LEVEL[days[r].contributionLevel] ?? 0;
-      const x = PAD_X + c * CELL + 2;
-      const y = PAD_TOP + r * CELL + 2;
-      if (lv > 0) {
-        const idx = visitIdx.get(`${c},${r}`) ?? 0;
-        const eatAt = Math.min(0.985, Math.max(0.005, idx / N));
-        const after = Math.min(0.995, eatAt + 0.006);
-        const orig = th.dots[lv];
-        const empty = th.dots[0];
-        gridRects += `<rect x="${x}" y="${y}" width="${SIZE}" height="${SIZE}" rx="3" fill="${orig}"><animate attributeName="fill" values="${orig};${orig};${empty};${empty};${orig}" keyTimes="0;${eatAt.toFixed(4)};${after.toFixed(4)};0.98;1" dur="${dur}s" repeatCount="indefinite"/></rect>`;
-      } else {
-        gridRects += `<rect x="${x}" y="${y}" width="${SIZE}" height="${SIZE}" rx="3" fill="${th.dots[0]}"/>`;
+// A simple orthogonal cycle has even length. Leave an empty corner out
+// on odd calendars, or use the right inset as a return lane if all four are lit.
+function makeRoute() {
+  const corner = [6 * COLS + COLS - 1, 6 * COLS, COLS - 1, 0].find(i => !food.has(i));
+  const extra = COLS % 2 && corner === undefined;
+  const width = COLS + Number(extra);
+  const even = width - width % 2;
+  const route = [];
+  const add = (x, y) => {
+    if (corner % COLS === 0) x = width - 1 - x;
+    if (corner < COLS) y = 6 - y;
+    route.push([x, y]);
+  };
+  // Weave through the upper six rows, folding in pairs along the edges.
+  for (let x = 0; x < even; x++) {
+    for (let j = 0; j < 5; j++) {
+      const y = x % 2 ? j : 4 - j;
+      add(x, y);
+      if (x === even - 1 && width > even && y % 2 === 0) {
+        add(even, y);
+        add(even, y + 1);
       }
     }
   }
-
-  // Convert grid coords to pixel coords for snake segments
-  const keyTimes = [];
-  const xs = [];
-  const ys = [];
-  for (let i = 0; i < N; i++) {
-    const [c, r] = pathPts[i];
-    keyTimes.push((i / N).toFixed(4));
-    xs.push(PAD_X + c * CELL + 2);
-    ys.push(PAD_TOP + r * CELL + 2);
-  }
-  keyTimes.push('1');
-  xs.push(xs[0]);
-  ys.push(ys[0]);
-
-  const ktStr = keyTimes.join(';');
-
-  let snake = '';
-  const segCount = 5;
-  for (let s = segCount - 1; s >= 0; s--) {
-    const segSize = s === 0 ? 12 : Math.max(8, 12 - s * 0.9);
-    const offset = (12 - segSize) / 2;
-    const begin = (-(s * dur) / N).toFixed(3);
-    snake += `<g>
-      <rect width="${segSize.toFixed(1)}" height="${segSize.toFixed(1)}" x="${offset.toFixed(1)}" y="${offset.toFixed(1)}" rx="${(segSize * 0.35).toFixed(1)}" fill="${th.snake[s]}"${s === 0 ? ' filter="url(#sglow)"' : ''}/>
-      <animateTransform attributeName="transform" type="translate" values="${xs.map((vx, i) => `${vx},${ys[i]}`).join(';')}" keyTimes="${ktStr}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/>
-    </g>`;
+  for (let x = even - 1; x >= 0; x -= 2) {
+    add(x, 5);
+    add(x, 6);
+    add(x - 1, 6);
+    add(x - 1, 5);
   }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Contribution Snake">
+  // Collapse empty U-turns, including those crossing the loop seam.
+  const lit = ([x,y]) => x < COLS && food.has(y * COLS + x);
+  const adjacent = ([x,y], [u,v]) => Math.abs(x-u) + Math.abs(y-v) === 1;
+  let unchanged = 0;
+  while (route.length > 32 && unchanged < route.length) {
+    if (!lit(route[1]) && !lit(route[2]) && adjacent(route[0], route[3])) {
+      route.splice(1, 2);
+      unchanged = 0;
+    } else {
+      route.push(route.shift());
+      unchanged++;
+    }
+  }
+  if (route.filter(lit).length !== food.size ||
+      route.some((p,i) => !adjacent(p,route[(i+1)%route.length])) ||
+      new Set(route.map(String)).size !== route.length) throw Error('Invalid snake route');
+  // Start on a long straight stretch so the static thumbnail shows the tail.
+  const score = i => {
+    const [x,y] = route[i];
+    const [a,b] = route[(i+route.length-11)%route.length];
+    return Math.max(Math.abs(x-a), Math.abs(y-b)) + (lit(route[i]) ? 1 : 0);
+  };
+  const start = route.reduce((best,_,i) => score(i)>score(best) ? i : best, 0);
+  return route.slice(start).concat(route.slice(0,start));
+}
+
+const route = makeRoute();
+const step = 0.135;
+const dur = Number((route.length * step).toFixed(3));
+const point = ([x,y]) => [PAD_X + CELL*x + 8, PAD_TOP + CELL*y + 8];
+const track = 'M' + route.map(point).join(' L') + ' Z';
+const visits = new Map(route.map((p,i) => [String(p),i]));
+
+function render(name) {
+  const th = THEMES[name];
+  const svg = [`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Contribution Snake">
 <defs>
-  <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="${th.c0}"/>
-    <stop offset="1" stop-color="${th.c1}"/>
-  </linearGradient>
-  <filter id="sglow" x="-60%" y="-60%" width="220%" height="220%">
-    <feGaussianBlur stdDeviation="2.5" result="b"/>
-    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="${th.c0}"/><stop offset="1" stop-color="${th.c1}"/></linearGradient>
+<path id="track" d="${track}"/>
 </defs>
-<rect width="${W}" height="${H}" rx="16" fill="url(#sbg)"/>
-<rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="15.25" fill="none" stroke="${th.border}" stroke-opacity="${th.borderOp}" stroke-width="1.5"/>
-<text x="${PAD_X}" y="22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="600" fill="${th.label}" letter-spacing="2.8">CONTRIBUTIONS · ${COLS}×${ROWS} GRID</text>
-${gridRects}
-${snake}
-</svg>
-`;
+<rect width="${W}" height="${H}" rx="16" fill="url(#bg)"/>
+<rect x="1" y="1" width="${W-2}" height="${H-2}" rx="15" fill="none" stroke="${th.border}" opacity="${th.borderOp}"/>
+<g font-family="Consolas,monospace" font-size="11" fill="${th.label}" letter-spacing="2">
+<text x="26" y="22">CONTRIBUTIONS</text></g>`];
+  th.dots.forEach((color,i) => svg.push(`<rect x="${W-72+i*10}" y="14" width="8" height="8" rx="2" fill="${color}"/>`));
+  for (let y=0; y<ROWS; y++) for (let x=0; x<COLS; x++) {
+    const [cx,cy] = point([x,y]);
+    const level = food.get(y*COLS+x);
+    const tile = color => `<rect x="-6" y="-6" width="${SIZE}" height="${SIZE}" rx="3" fill="${color}"/>`;
+    svg.push(`<g transform="translate(${cx} ${cy})">${tile(th.dots[0])}`);
+    if (level) {
+      const begin = ((visits.get(String([x,y])) - route.length)*step).toFixed(3);
+      const timing = `begin="${begin}s" dur="${dur}s" repeatCount="indefinite"`;
+      const times = [0, 1, 3, 12, 14].map(n => n/route.length).join(';') + ';1';
+      svg.push(`<g>${tile(th.dots[level])}<animateTransform attributeName="transform" type="scale" values="1;0;0;0;1;1" keyTimes="${times}" ${timing}/></g>
+<circle r="9" fill="none" stroke="${th.snake[0]}" opacity="0"><animate attributeName="opacity" values="0;.8;0;0;0;0" keyTimes="${times}" ${timing}/></circle>`);
+    }
+    svg.push('</g>');
+  }
+  for (let s=11; s>=0; s--) {
+    const size = s ? 15-s*.72 : 17;
+    const position = s * 4 / 11;
+    const index = Math.min(3, Math.floor(position));
+    const color = '#' + [1,3,5].map(offset => {
+      const channel = i => parseInt(th.snake[i].slice(offset, offset+2), 16);
+      const value = channel(index) + (channel(index+1)-channel(index))*(position-index);
+      return Math.round(value).toString(16).padStart(2,'0');
+    }).join('');
+    const [x,y] = point(route[(route.length-s)%route.length]);
+    svg.push(`<g transform="translate(${x} ${y})">
+<circle r="${size*.75}" fill="${color}" opacity=".16"/>
+<rect x="${-size/2}" y="${-size/2}" width="${size}" height="${size}" rx="${size*.38}" fill="${color}" stroke="${th.c1}" stroke-width=".8"/>`);
+    if (!s) for (const eye of [-3.7,3.7]) {
+      svg.push(`<circle cx="3" cy="${eye}" r="3" fill="white"/><circle cx="4" cy="${eye}" r="1.95" fill="#091833"/>`);
+    }
+    svg.push(`<animateTransform attributeName="transform" type="translate" values="0 0;0 0" dur="${dur}s" repeatCount="indefinite"/>
+<animateMotion rotate="auto" dur="${dur}s" begin="-${(dur-s*step).toFixed(3)}s" repeatCount="indefinite"><mpath href="#track"/></animateMotion></g>`);
+  }
+  return svg.join('\n') + '\n</svg>\n';
 }
 
-for (const name of ['dark', 'light']) {
-  const out = path.join(OUT, `snake-${name}.svg`);
-  fs.writeFileSync(out, render(name), 'utf8');
-  console.log('wrote', out);
+for (const name of Object.keys(THEMES)) {
+  fs.writeFileSync(path.join(OUT, 'snake-' + name + '.svg'), render(name));
 }
+console.log(food.size, 'active days,', route.length, 'steps');
