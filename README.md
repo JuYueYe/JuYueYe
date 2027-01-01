@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/banner.svg" alt="JuYueYe Banner" width="100%" />
+  <img src="./assets/banner.png" alt="JuYueYe Banner" width="100%" />
 </p>
 
 <div align="center">
@@ -93,5 +93,5 @@
 </picture>
 
 <p align="center">
-  <img src="./assets/footer.svg" alt="JuYueYe Footer" width="100%" />
+  <img src="./assets/footer.png" alt="JuYueYe Footer" width="100%" />
 </p>
