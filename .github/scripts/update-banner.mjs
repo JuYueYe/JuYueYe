@@ -27,16 +27,31 @@ function getTheme(h) {
       gridOp: '0.07',
       artwork: `
         <g transform="translate(935, 165)">
-          <circle r="118" stroke="#fde68a" stroke-opacity="0.16" stroke-width="1"/>
-          <circle r="168" stroke="#f9a8d4" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 6"/>
+          <circle r="118" stroke="#fde68a" stroke-opacity="0.18" stroke-width="1"/>
+          <circle r="168" stroke="#f9a8d4" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="6 8">
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="36s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Breathing Glow -->
+          <circle r="68" fill="#fbbf24" fill-opacity="0.14">
+            <animate attributeName="r" values="66;82;66" dur="5s" repeatCount="indefinite"/>
+            <animate attributeName="fill-opacity" values="0.12;0.24;0.12" dur="5s" repeatCount="indefinite"/>
+          </circle>
           <!-- Rising Sun -->
-          <circle r="68" fill="#fbbf24" fill-opacity="0.12"/>
           <circle r="48" fill="url(#celestialGrad)" filter="url(#softGlow)"/>
           <!-- Soft Horizon Line -->
-          <line x1="-110" y1="36" x2="110" y2="36" stroke="#fde68a" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="-76" y1="48" x2="76" y2="48" stroke="#f9a8d4" stroke-opacity="0.30" stroke-width="1.2" stroke-linecap="round"/>
-          <circle cx="72" cy="-48" r="3" fill="#fef3c7" fill-opacity="0.9"/>
-          <circle cx="-68" cy="-34" r="2.2" fill="#fbcfe8" fill-opacity="0.75"/>
+          <line x1="-110" y1="36" x2="110" y2="36" stroke="#fde68a" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="-76" y1="48" x2="76" y2="48" stroke="#f9a8d4" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- Orbiting Spark -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+            <circle cx="118" cy="0" r="3.5" fill="#fef3c7" filter="url(#softGlow)"/>
+          </g>
+          <circle cx="72" cy="-48" r="3" fill="#fef3c7">
+            <animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="-68" cy="-34" r="2.2" fill="#fbcfe8">
+            <animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.4s" begin="0.8s" repeatCount="indefinite"/>
+          </circle>
         </g>`,
       gradStops: `
         <stop offset="0%" stop-color="#fef3c7"/>
@@ -64,15 +79,30 @@ function getTheme(h) {
       gridOp: '0.08',
       artwork: `
         <g transform="translate(935, 160)">
-          <circle r="118" stroke="#7dd3fc" stroke-opacity="0.18" stroke-width="1"/>
-          <circle r="168" stroke="#5eead4" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 6"/>
-          <ellipse rx="142" ry="44" transform="rotate(14)" stroke="#7dd3fc" stroke-opacity="0.25" stroke-width="1.2"/>
+          <circle r="118" stroke="#7dd3fc" stroke-opacity="0.22" stroke-width="1"/>
+          <circle r="168" stroke="#5eead4" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="6 8">
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
+          </circle>
+          <ellipse rx="142" ry="44" transform="rotate(14)" stroke="#7dd3fc" stroke-opacity="0.3" stroke-width="1.3">
+            <animateTransform attributeName="transform" type="rotate" values="14;22;14" dur="8s" repeatCount="indefinite"/>
+          </ellipse>
+          <!-- Breathing Glow -->
+          <circle r="72" fill="#38bdf8" fill-opacity="0.14">
+            <animate attributeName="r" values="68;86;68" dur="4.5s" repeatCount="indefinite"/>
+            <animate attributeName="fill-opacity" values="0.12;0.24;0.12" dur="4.5s" repeatCount="indefinite"/>
+          </circle>
           <!-- Bright Sun -->
-          <circle r="72" fill="#38bdf8" fill-opacity="0.12"/>
           <circle r="46" fill="url(#celestialGrad)" filter="url(#softGlow)"/>
-          <circle cx="-122" cy="-32" r="4" fill="#5eead4" filter="url(#softGlow)"/>
-          <circle cx="88" cy="-42" r="2.6" fill="#e0f2fe" fill-opacity="0.85"/>
-          <circle cx="76" cy="54" r="3" fill="#7dd3fc" fill-opacity="0.8"/>
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/>
+            <circle cx="118" cy="0" r="4" fill="#5eead4" filter="url(#softGlow)"/>
+          </g>
+          <circle cx="88" cy="-42" r="2.6" fill="#e0f2fe">
+            <animate attributeName="opacity" values="0.35;1;0.35" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="76" cy="54" r="3" fill="#7dd3fc">
+            <animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.1s" begin="1s" repeatCount="indefinite"/>
+          </circle>
         </g>`,
       gradStops: `
         <stop offset="0%" stop-color="#e0f2fe"/>
@@ -100,15 +130,29 @@ function getTheme(h) {
       gridOp: '0.07',
       artwork: `
         <g transform="translate(935, 162)">
-          <circle r="118" stroke="#fda4af" stroke-opacity="0.18" stroke-width="1"/>
-          <circle r="168" stroke="#fcd34d" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 6"/>
+          <circle r="118" stroke="#fda4af" stroke-opacity="0.2" stroke-width="1"/>
+          <circle r="168" stroke="#fcd34d" stroke-opacity="0.15" stroke-width="1.2" stroke-dasharray="6 8">
+            <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="34s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Breathing Glow -->
+          <circle r="76" fill="#fb7185" fill-opacity="0.14">
+            <animate attributeName="r" values="72;90;72" dur="5.2s" repeatCount="indefinite"/>
+            <animate attributeName="fill-opacity" values="0.12;0.24;0.12" dur="5.2s" repeatCount="indefinite"/>
+          </circle>
           <!-- Sunset Disc -->
-          <circle r="76" fill="#fb7185" fill-opacity="0.12"/>
           <circle r="52" fill="url(#celestialGrad)" filter="url(#softGlow)"/>
           <line x1="-100" y1="22" x2="100" y2="22" stroke="#1a1126" stroke-opacity="0.55" stroke-width="4"/>
           <line x1="-88" y1="34" x2="88" y2="34" stroke="#1a1126" stroke-opacity="0.7" stroke-width="5"/>
-          <circle cx="78" cy="-46" r="2.8" fill="#fef3c7" fill-opacity="0.85"/>
-          <circle cx="-72" cy="-50" r="2.2" fill="#e9d5ff" fill-opacity="0.75"/>
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="15s" repeatCount="indefinite"/>
+            <circle cx="118" cy="0" r="3.6" fill="#fde68a" filter="url(#softGlow)"/>
+          </g>
+          <circle cx="78" cy="-46" r="2.8" fill="#fef3c7">
+            <animate attributeName="opacity" values="0.3;1;0.3" dur="2.6s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="-72" cy="-50" r="2.2" fill="#e9d5ff">
+            <animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.3s" begin="1.1s" repeatCount="indefinite"/>
+          </circle>
         </g>`,
       gradStops: `
         <stop offset="0%" stop-color="#fde68a"/>
@@ -135,20 +179,50 @@ function getTheme(h) {
     textMuted: '#64748b',
     gridOp: '0.06',
     artwork: `
+      <!-- Shooting Star -->
+      <g>
+        <line x1="0" y1="0" x2="-90" y2="-28" stroke="url(#meteorGrad)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="2.2" fill="#e0f2fe" filter="url(#softGlow)"/>
+        <animateTransform attributeName="transform" type="translate" values="620,10; 1180,190; 1180,190" keyTimes="0;0.18;1" dur="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.04;0.18;1" dur="7s" repeatCount="indefinite"/>
+      </g>
       <g transform="translate(935, 160)" fill="none">
-        <circle r="118" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1"/>
-        <circle r="168" stroke="#7dd3fc" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="4 6"/>
-        <ellipse rx="142" ry="44" transform="rotate(-18)" stroke="#a5b4fc" stroke-opacity="0.22" stroke-width="1.2"/>
-        <circle cx="134" cy="-42" r="4" fill="#7dd3fc" filter="url(#softGlow)"/>
+        <circle r="118" stroke="#94a3b8" stroke-opacity="0.16" stroke-width="1"/>
+        <circle r="168" stroke="#7dd3fc" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="6 8">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="38s" repeatCount="indefinite"/>
+        </circle>
+        <ellipse rx="142" ry="44" transform="rotate(-18)" stroke="#a5b4fc" stroke-opacity="0.28" stroke-width="1.3">
+          <animateTransform attributeName="transform" type="rotate" values="-18;-10;-18" dur="9s" repeatCount="indefinite"/>
+        </ellipse>
+        <!-- Orbiting Satellite -->
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/>
+          <circle cx="118" cy="0" r="4" fill="#7dd3fc" filter="url(#softGlow)"/>
+        </g>
       </g>
       <g transform="translate(935, 160)">
-        <circle r="76" fill="#38bdf8" fill-opacity="0.08"/>
+        <!-- Breathing Aura -->
+        <circle r="76" fill="#38bdf8" fill-opacity="0.10">
+          <animate attributeName="r" values="72;92;72" dur="5s" repeatCount="indefinite"/>
+          <animate attributeName="fill-opacity" values="0.08;0.18;0.08" dur="5s" repeatCount="indefinite"/>
+        </circle>
         <path d="M 18 -64 A 66 66 0 1 0 58 34 A 52 52 0 1 1 18 -64 Z" fill="url(#celestialGrad)" filter="url(#softGlow)"/>
-        <path d="M 48 -42 L 51 -34 L 59 -31 L 51 -28 L 48 -20 L 45 -28 L 37 -31 L 45 -34 Z" fill="#e0f2fe" fill-opacity="0.92"/>
-        <path d="M -78 46 L -76 52 L -70 54 L -76 56 L -78 62 L -80 56 L -86 54 L -80 52 Z" fill="#a5b4fc" fill-opacity="0.8"/>
-        <circle cx="72" cy="52" r="3" fill="#7dd3fc" fill-opacity="0.85"/>
-        <circle cx="-64" cy="-58" r="2.2" fill="#e0f2fe" fill-opacity="0.65"/>
-        <circle cx="96" cy="-6" r="2" fill="#c7d2fe" fill-opacity="0.6"/>
+        <!-- Twinkling Stars -->
+        <path d="M 48 -42 L 51 -34 L 59 -31 L 51 -28 L 48 -20 L 45 -28 L 37 -31 L 45 -34 Z" fill="#e0f2fe">
+          <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/>
+        </path>
+        <path d="M -78 46 L -76 52 L -70 54 L -76 56 L -78 62 L -80 56 L -86 54 L -80 52 Z" fill="#a5b4fc">
+          <animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.1s" begin="0.9s" repeatCount="indefinite"/>
+        </path>
+        <circle cx="72" cy="52" r="3" fill="#7dd3fc">
+          <animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="-64" cy="-58" r="2.2" fill="#e0f2fe">
+          <animate attributeName="opacity" values="0.2;0.85;0.2" dur="3.6s" begin="1.4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="96" cy="-6" r="2" fill="#c7d2fe">
+          <animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.2s" begin="0.7s" repeatCount="indefinite"/>
+        </circle>
       </g>`,
     gradStops: `
       <stop offset="0%" stop-color="#e0f2fe"/>
@@ -175,6 +249,10 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" widt
     </radialGradient>
     <linearGradient id="celestialGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       ${t.gradStops}
+    </linearGradient>
+    <linearGradient id="meteorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </linearGradient>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
       <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#94a3b8" stroke-opacity="${t.gridOp}" stroke-width="1"/>
@@ -203,14 +281,17 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" widt
       <line x1="76" y1="78" x2="108" y2="78" stroke="${t.accent}" stroke-width="2" stroke-linecap="round"/>
       <text x="120" y="83" fill="${t.textMuted}" font-size="13" font-weight="600" letter-spacing="3">${t.eyebrow}</text>
 
-      <text x="74" y="168" fill="${t.textMain}" font-size="68" font-weight="800" letter-spacing="-1.5">JuYueYe<tspan fill="${t.accent}">.</tspan></text>
+      <text x="74" y="168" fill="${t.textMain}" font-size="68" font-weight="800" letter-spacing="-1.5">JuYueYe<tspan fill="${t.accent}">.<animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite"/></tspan></text>
 
       <text x="76" y="210" fill="${t.textSub}" font-size="22" font-weight="400" letter-spacing="0.4">${t.tagline}</text>
 
       <text x="76" y="262" fill="${t.textMuted}" font-size="12" font-weight="600" letter-spacing="2.6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">AI TOOLS  /  WEBAR  /  WEBGL  /  LITTLE IDEAS</text>
     </g>
 
-    <text x="1152" y="288" text-anchor="end" fill="${t.textMuted}" fill-opacity="0.7" font-size="11" font-weight="600" letter-spacing="2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">${t.key} · UTC+8</text>
+    <circle cx="1018" cy="284" r="3" fill="${t.accent}">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="1152" y="288" text-anchor="end" fill="${t.textMuted}" fill-opacity="0.8" font-size="11" font-weight="600" letter-spacing="2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">${t.key} · UTC+8</text>
     <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="19.5" ry="19.5" fill="none" stroke="#e2e8f0" stroke-opacity="0.10" stroke-width="1.5"/>
   </g>
 </svg>
