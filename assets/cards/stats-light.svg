@@ -15,7 +15,7 @@
   <rect width="880" height="216" fill="url(#glow)"/>
   
   <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".7s" begin="0.1s" fill="freeze"/>
-      <text x="100.0" y="70" font-family="'Segoe UI', Inter, 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" fill="#0f172a" text-anchor="middle" letter-spacing="-0.5" >1,008</text>
+      <text x="100.0" y="70" font-family="'Segoe UI', Inter, 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" fill="#0f172a" text-anchor="middle" letter-spacing="-0.5" >1,009</text>
       <text x="100.0" y="94" font-family="'Segoe UI', Inter, 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle" letter-spacing="0.3" >近一年贡献</text>
     </g><line x1="168.0" y1="34" x2="168.0" y2="92" stroke="#64748b" stroke-opacity="0.18"/><g opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".7s" begin="0.2s" fill="freeze"/>
       <text x="236.0" y="70" font-family="'Segoe UI', Inter, 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" fill="#0f172a" text-anchor="middle" letter-spacing="-0.5" >2<tspan font-size="13" font-weight="600" fill="#2563eb" dx="4">天</tspan></text>
