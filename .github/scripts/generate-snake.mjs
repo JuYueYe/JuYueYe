@@ -105,21 +105,25 @@ function makeRoute() {
   if (route.filter(lit).length !== food.size ||
       route.some((p,i) => !adjacent(p,route[(i+1)%route.length])) ||
       new Set(route.map(String)).size !== route.length) throw Error('Invalid snake route');
-  // Start on a long straight stretch so the static thumbnail shows the tail.
-  const score = i => {
-    const [x,y] = route[i];
-    const [a,b] = route[(i+route.length-11)%route.length];
-    return Math.max(Math.abs(x-a), Math.abs(y-b)) + (lit(route[i]) ? 1 : 0);
-  };
-  const start = route.reduce((best,_,i) => score(i)>score(best) ? i : best, 0);
+  // Open a vertical edge on the left so entry and exit never cross food.
+  const left = Math.min(...route.map(([x]) => x));
+  const start = route.findIndex(([x],i) =>
+    x === left && route[(i+route.length-1)%route.length][0] === left);
+  if (start < 0) throw Error('Missing entry edge');
   return route.slice(start).concat(route.slice(0,start));
 }
 
 const route = makeRoute();
 const step = 0.135;
-const dur = Number((route.length * step).toFixed(3));
+const tail = 11;
 const point = ([x,y]) => [PAD_X + CELL*x + 8, PAD_TOP + CELL*y + 8];
-const track = 'M' + route.map(point).join(' L') + ' Z';
+const entry = route[0][0] + 3; // start one cell beyond the left border
+const travel = (2*entry + route.length - 1)*step;
+const reset = travel + tail*step + 1;
+const dur = Number((reset + 0.7).toFixed(3));
+const timesFor = (...seconds) => seconds.map(t => (t/dur).toFixed(8)).join(';');
+const track = 'M-16,' + point(route[0])[1] + ' L' + route.map(point).join(' L') +
+  ' H-16';
 const visits = new Map(route.map((p,i) => [String(p),i]));
 
 function render(name) {
@@ -140,17 +144,17 @@ function render(name) {
     const tile = color => `<rect x="-6" y="-6" width="${SIZE}" height="${SIZE}" rx="3" fill="${color}"/>`;
     svg.push(`<g transform="translate(${cx} ${cy})">${tile(th.dots[0])}`);
     if (level) {
-      const begin = ((visits.get(String([x,y])) - route.length)*step).toFixed(3);
-      const timing = `begin="${begin}s" dur="${dur}s" repeatCount="indefinite"`;
-      const times = [0, 1, 3, 12, 14].map(n => n/route.length).join(';') + ';1';
-      svg.push(`<g>${tile(th.dots[level])}<animateTransform attributeName="transform" type="scale" values="1;0;0;0;1;1" keyTimes="${times}" ${timing}/></g>
-<circle r="9" fill="none" stroke="${th.snake[0]}" opacity="0"><animate attributeName="opacity" values="0;.8;0;0;0;0" keyTimes="${times}" ${timing}/></circle>`);
+      const hit = (entry + visits.get(String([x,y])))*step;
+      const timing = `dur="${dur}s" repeatCount="indefinite"`;
+      const times = timesFor(0, hit, hit+step, hit+3*step, reset, dur);
+      svg.push(`<g>${tile(th.dots[level])}<animateTransform attributeName="transform" type="scale" values="1;1;0;0;0;1" keyTimes="${times}" ${timing}/><animate attributeName="opacity" values="1;1;0;0;0;1" keyTimes="${times}" ${timing}/></g>
+<circle r="9" fill="none" stroke="${th.snake[0]}" opacity="0"><animate attributeName="opacity" values="0;0;.8;0;0;0" keyTimes="${times}" ${timing}/></circle>`);
     }
     svg.push('</g>');
   }
-  for (let s=11; s>=0; s--) {
+  for (let s=tail; s>=0; s--) {
     const size = s ? 15-s*.72 : 17;
-    const position = s * 4 / 11;
+    const position = s * 4 / tail;
     const index = Math.min(3, Math.floor(position));
     const color = '#' + [1,3,5].map(offset => {
       const channel = i => parseInt(th.snake[i].slice(offset, offset+2), 16);
@@ -165,7 +169,7 @@ function render(name) {
       svg.push(`<circle cx="3" cy="${eye}" r="3" fill="white"/><circle cx="4" cy="${eye}" r="1.95" fill="#091833"/>`);
     }
     svg.push(`<animateTransform attributeName="transform" type="translate" values="0 0;0 0" dur="${dur}s" repeatCount="indefinite"/>
-<animateMotion rotate="auto" dur="${dur}s" begin="-${(dur-s*step).toFixed(3)}s" repeatCount="indefinite"><mpath href="#track"/></animateMotion></g>`);
+<animateMotion rotate="auto" calcMode="linear" keyPoints="0;1;1" keyTimes="${timesFor(0,travel,dur)}" dur="${dur}s" begin="-${(dur-s*step).toFixed(3)}s" repeatCount="indefinite"><mpath href="#track"/></animateMotion></g>`);
   }
   return svg.join('\n') + '\n</svg>\n';
 }
