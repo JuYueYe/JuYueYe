@@ -64,6 +64,13 @@ for (let r = 0; r < ROWS; r++) {
 
 function render(themeName) {
   const th = THEMES[themeName];
+  const N = pathPts.length;
+  const dur = 28; // seconds per full loop
+
+  // Map each (c, r) to its index along the serpentine path so cells get eaten on contact
+  const visitIdx = new Map();
+  pathPts.forEach(([c, r], i) => visitIdx.set(`${c},${r}`, i));
+
   let gridRects = '';
   for (let c = 0; c < COLS; c++) {
     const days = weeks[c].contributionDays;
@@ -71,19 +78,24 @@ function render(themeName) {
       const lv = LEVEL[days[r].contributionLevel] ?? 0;
       const x = PAD_X + c * CELL + 2;
       const y = PAD_TOP + r * CELL + 2;
-      gridRects += `<rect x="${x}" y="${y}" width="${SIZE}" height="${SIZE}" rx="3" fill="${th.dots[lv]}"/>`;
+      if (lv > 0) {
+        const idx = visitIdx.get(`${c},${r}`) ?? 0;
+        const eatAt = Math.min(0.985, Math.max(0.005, idx / N));
+        const after = Math.min(0.995, eatAt + 0.006);
+        const orig = th.dots[lv];
+        const empty = th.dots[0];
+        gridRects += `<rect x="${x}" y="${y}" width="${SIZE}" height="${SIZE}" rx="3" fill="${orig}"><animate attributeName="fill" values="${orig};${orig};${empty};${empty};${orig}" keyTimes="0;${eatAt.toFixed(4)};${after.toFixed(4)};0.98;1" dur="${dur}s" repeatCount="indefinite"/></rect>`;
+      } else {
+        gridRects += `<rect x="${x}" y="${y}" width="${SIZE}" height="${SIZE}" rx="3" fill="${th.dots[0]}"/>`;
+      }
     }
   }
 
   // Convert grid coords to pixel coords for snake segments
-  const N = pathPts.length;
-  const dur = 28; // seconds per full loop
   const keyTimes = [];
   const xs = [];
   const ys = [];
-  // Sample every 2 cells to keep SVG compact while staying buttery smooth
-  const step = 1;
-  for (let i = 0; i < N; i += step) {
+  for (let i = 0; i < N; i++) {
     const [c, r] = pathPts[i];
     keyTimes.push((i / N).toFixed(4));
     xs.push(PAD_X + c * CELL + 2);
@@ -94,8 +106,6 @@ function render(themeName) {
   ys.push(ys[0]);
 
   const ktStr = keyTimes.join(';');
-  const xStr = xs.join(';');
-  const yStr = ys.join(';');
 
   let snake = '';
   const segCount = 5;
