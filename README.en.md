@@ -9,7 +9,7 @@
 <div align="center">
 
 <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3200&pause=1200&color=7DD3FC&center=true&vCenter=true&width=680&height=42&lines=Hi%2C+I'm+JuYueYe+%F0%9F%8C%99;AI+Tooling+%C2%B7+WebAR+%2F+MR+%C2%B7+WebGL;Turning+curiosity+into+handy+tools" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3200&pause=1200&color=0EA5E9&center=true&vCenter=true&width=680&height=42&lines=Hi%2C+I'm+JuYueYe+%F0%9F%8C%99;AI+Tooling+%C2%B7+WebAR+%2F+MR+%C2%B7+WebGL;Turning+curiosity+into+handy+tools" alt="Typing SVG" />
 </a>
 
 <p>
@@ -70,8 +70,8 @@
 ### 📊 GitHub Stats
 
 <p align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=JuYueYe&show_icons=true&hide_border=true&bg_color=0b101d&title_color=7dd3fc&icon_color=38bdf8&text_color=cbd5e1" alt="GitHub Stats" />
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=JuYueYe&layout=compact&hide_border=true&bg_color=0b101d&title_color=7dd3fc&text_color=cbd5e1" alt="Top Languages" />
+  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=JuYueYe&theme=tokyonight" alt="GitHub Stats" />
+  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=JuYueYe&theme=tokyonight" alt="Top Languages" />
 </p>
 
 <p align="center">
