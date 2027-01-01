@@ -64,7 +64,11 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JuYueYe/JuYueYe/output/snake-dark.svg#gh-dark-mode-only" alt="贡献贪吃蛇" width="100%" /><img src="https://raw.githubusercontent.com/JuYueYe/JuYueYe/output/snake-light.svg#gh-light-mode-only" alt="贡献贪吃蛇" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/cards/snake-light.svg" />
+    <img alt="贡献贪吃蛇" src="./assets/cards/snake-light.svg" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
