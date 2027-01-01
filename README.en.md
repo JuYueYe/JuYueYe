@@ -93,5 +93,5 @@
 </picture>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b101d,50:1e3a5f,100:38bdf8&height=110&section=footer" width="100%" alt="Footer Wave" />
+  <img src="./assets/footer.svg" alt="JuYueYe Footer" width="100%" />
 </p>
