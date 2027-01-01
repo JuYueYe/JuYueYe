@@ -6,11 +6,11 @@
   <img src="./assets/banner.png" alt="JuYueYe Banner" width="100%" />
 </p>
 
-<div align="center">
+<p align="center">
+  <img src="./assets/cards/intro.en.svg" alt="Hi, I'm JuYueYe" width="100%" />
+</p>
 
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3200&pause=1200&color=0EA5E9&center=true&vCenter=true&width=680&height=42&lines=Hi%2C+I'm+JuYueYe+%F0%9F%8C%99;AI+Tooling+%C2%B7+WebAR+%2F+MR+%C2%B7+WebGL;Turning+curiosity+into+handy+tools" alt="Typing SVG" />
-</a>
+<div align="center">
 
 <p>
   <a href="https://github.com/JuYueYe?tab=followers">
@@ -32,28 +32,12 @@
 
 </div>
 
-<br />
-
 ### ✨ Featured Projects
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h4><a href="https://github.com/JuYueYe/dsh-personal-model-picker">🎛️ dsh-personal-model-picker</a></h4>
-      <p><strong>Compact dual-column model picker for DeepSeek Harness</strong></p>
-      <p>Providers on the left, models on the right with hover switching. The trigger beside the input box shows both active model and reasoning effort.</p>
-      <p><code>JavaScript</code> <code>DSH Plugin</code> <code>UI</code></p>
-      <a href="https://github.com/JuYueYe/dsh-personal-model-picker">View repo ↗</a>
-    </td>
-    <td width="50%" valign="top">
-      <h4><a href="https://github.com/JuYueYe/dsh-reasoning-effort">⚡ dsh-reasoning-effort</a></h4>
-      <p><strong>Reasoning effort control plugin for DeepSeek Harness</strong></p>
-      <p>A lightweight plugin for adjusting model reasoning effort levels on the fly to match your task.</p>
-      <p><code>JavaScript</code> <code>DSH Plugin</code> <code>AI Tools</code></p>
-      <a href="https://github.com/JuYueYe/dsh-reasoning-effort">View repo ↗</a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/JuYueYe/dsh-personal-model-picker"><img width="49%" src="./assets/cards/project-picker.en.svg" alt="dsh-personal-model-picker" /></a>
+  <a href="https://github.com/JuYueYe/dsh-reasoning-effort"><img width="49%" src="./assets/cards/project-effort.en.svg" alt="dsh-reasoning-effort" /></a>
+</p>
 
 <details>
   <summary>🔭 What am I tinkering with?</summary>
@@ -65,33 +49,24 @@
   </ul>
 </details>
 
-<br />
-
 ### 📊 GitHub Stats
 
 <p align="center">
-  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=JuYueYe&theme=tokyonight" alt="GitHub Stats" />
-  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=JuYueYe&theme=tokyonight" alt="Top Languages" />
+  <img src="./assets/cards/stats.en.svg" alt="GitHub Stats" width="100%" />
 </p>
 
-<p align="center">
-  <img width="72%" src="https://streak-stats.demolab.com/?user=JuYueYe&hide_border=true&background=0b101d&ring=7dd3fc&fire=38bdf8&currStreakLabel=7dd3fc&sideLabels=cbd5e1&currStreakNum=f8fafc&sideNums=f8fafc&dates=64748b" alt="GitHub Streak" />
-</p>
-
-### 📈 Activity Graph
+### 📈 Activity
 
 <p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=JuYueYe&bg_color=0b101d&color=7dd3fc&line=38bdf8&point=e0f2fe&area=true&area_color=1e3a5f&hide_border=true" alt="Activity Graph" />
+  <img src="./assets/cards/activity.en.svg" alt="Activity, last 30 days" width="100%" />
 </p>
 
 ### 🐍 Contribution Snake
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JuYueYe/JuYueYe/output/github-contribution-grid-snake-dark.svg?v=2" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JuYueYe/JuYueYe/output/github-contribution-grid-snake.svg?v=2" />
-  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/JuYueYe/JuYueYe/output/github-contribution-grid-snake-dark.svg?v=2" width="100%" />
-</picture>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/JuYueYe/JuYueYe/output/snake.svg" alt="Contribution snake" width="100%" />
+</p>
 
 <p align="center">
-  <img src="./assets/footer.png" alt="JuYueYe Footer" width="100%" />
+  <img src="./assets/footer.png" alt="Small ideas, slowly blooming." width="100%" />
 </p>

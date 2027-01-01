@@ -7,6 +7,9 @@ on:
   push:
     branches:
       - main
+    paths:
+      - '.github/workflows/snake.yml'
+      - '.github/scripts/style-snake.mjs'
 
 permissions:
   contents: write
@@ -16,31 +19,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Generate github-contribution-grid-snake.svg
+      - uses: actions/checkout@v4
+
+      - name: Generate snake
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#0284c7&color_dots=#e2e8f0,#bae6fd,#7dd3fc,#38bdf8,#0369a1
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#7dd3fc&color_dots=#161f33,#1e3a5f,#2563eb,#60a5fa,#e0f2fe
+            dist/snake.svg?color_snake=#7dd3fc&color_dots=#161f33,#1e3a5f,#2563eb,#60a5fa,#e0f2fe
 
-      - name: Clip snake strictly inside grid bounds
-        run: |
-          node -e '
-          const fs = require("fs");
-          for (const file of ["dist/github-contribution-grid-snake.svg", "dist/github-contribution-grid-snake-dark.svg"]) {
-            let svg = fs.readFileSync(file, "utf8");
-            // Keep snake elements strictly clipped to the 53x7 contribution grid (848x112)
-            svg = svg.replace(
-              /(<rect class="s[\s\S]*?\/>)(?!.*<rect class="s)/,
-              "<defs><clipPath id=\"grid-clip\"><rect x=\"0\" y=\"0\" width=\"848\" height=\"112\"/></clipPath></defs>$1"
-            );
-            svg = svg.replace(/class="s /g, "clip-path=\"url(#grid-clip)\" class=\"s ");
-            fs.writeFileSync(file, svg, "utf8");
-          }
-          '
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
-      - name: Push snake SVGs to output branch
+      - name: Dark background + keep the snake inside the grid
+        run: node .github/scripts/style-snake.mjs dist/snake.svg
+
+      - name: Push snake to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
