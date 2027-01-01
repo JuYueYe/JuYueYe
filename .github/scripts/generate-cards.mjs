@@ -213,7 +213,7 @@ function hero(t) {
 
   <rect x="56" y="64" width="28" height="2" rx="1" fill="#7dd3fc"/>
   ${text(96, 69, 'HELLO, WORLD', { size: 12, weight: 600, fill: '#7dd3fc', spacing: 4.5, family: MONO })}
-  <rect x="222" y="58" width="8" height="14" rx="1.5" fill="#7dd3fc"><animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/></rect>
+  <rect x="250" y="58" width="8" height="14" rx="1.5" fill="#7dd3fc"><animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/></rect>
   ${text(52, 158, `JuYueYe<tspan fill="#38bdf8">.<animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"/></tspan>`, { size: 86, weight: 800, fill: 'url(#nameGrad)', spacing: -2.5 })}
   <rect x="56" y="188" width="3" height="24" rx="1.5" fill="#38bdf8"/>
   ${lines}
@@ -449,3 +449,4 @@ for (const [lang, t] of Object.entries(I18N)) {
 for (const [tn, th] of Object.entries(THEMES)) write(`stack-${tn}.svg`, stack(th));
 console.log(`contributions(1y)=${totalYear} current=${current} longest=${longest} repos=${user.allRepos.totalCount} stars=${starCount} followers=${user.followers.totalCount}`);
 console.log('langs:', langs.map((l) => `${l.name} ${l.pct.toFixed(1)}%`).join(', '));
+

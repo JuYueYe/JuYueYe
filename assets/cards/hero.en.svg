@@ -43,7 +43,7 @@
 
   <rect x="56" y="64" width="28" height="2" rx="1" fill="#7dd3fc"/>
   <text x="96" y="69" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="12" font-weight="600" fill="#7dd3fc" text-anchor="start" letter-spacing="4.5" >HELLO, WORLD</text>
-  <rect x="222" y="58" width="8" height="14" rx="1.5" fill="#7dd3fc"><animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/></rect>
+  <rect x="250" y="58" width="8" height="14" rx="1.5" fill="#7dd3fc"><animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/></rect>
   <text x="52" y="158" font-family="'Segoe UI', Inter, 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="86" font-weight="800" fill="url(#nameGrad)" text-anchor="start" letter-spacing="-2.5" >JuYueYe<tspan fill="#38bdf8">.<animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"/></tspan></text>
   <rect x="56" y="188" width="3" height="24" rx="1.5" fill="#38bdf8"/>
   <g opacity="0">

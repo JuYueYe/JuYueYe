@@ -17,8 +17,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JuYueYe/dsh-personal-model-picker"><img src="./assets/cards/project-picker-dark.en.svg#gh-dark-mode-only" alt="dsh-personal-model-picker" width="405" /><img src="./assets/cards/project-picker-light.en.svg#gh-light-mode-only" alt="dsh-personal-model-picker" width="405" /></a>
-  <a href="https://github.com/JuYueYe/dsh-reasoning-effort"><img src="./assets/cards/project-effort-dark.en.svg#gh-dark-mode-only" alt="dsh-reasoning-effort" width="405" /><img src="./assets/cards/project-effort-light.en.svg#gh-light-mode-only" alt="dsh-reasoning-effort" width="405" /></a>
+  <a href="https://github.com/JuYueYe/dsh-personal-model-picker"><img src="./assets/cards/project-picker-dark.en.svg#gh-dark-mode-only" alt="dsh-personal-model-picker" width="405" /></a><a href="https://github.com/JuYueYe/dsh-personal-model-picker"><img src="./assets/cards/project-picker-light.en.svg#gh-light-mode-only" alt="dsh-personal-model-picker" width="405" /></a>
+  <a href="https://github.com/JuYueYe/dsh-reasoning-effort"><img src="./assets/cards/project-effort-dark.en.svg#gh-dark-mode-only" alt="dsh-reasoning-effort" width="405" /></a><a href="https://github.com/JuYueYe/dsh-reasoning-effort"><img src="./assets/cards/project-effort-light.en.svg#gh-light-mode-only" alt="dsh-reasoning-effort" width="405" /></a>
 </p>
 
 <details>
