@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 48" width="880" height="48" role="img" aria-label="活跃曲线">
+<defs>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+  <linearGradient id="accentV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8" stop-opacity=".55"/><stop offset="1" stop-color="#818cf8" stop-opacity=".04"/></linearGradient>
+</defs>
+<rect x="0" y="9" width="5" height="30" rx="2.5" fill="url(#accentV)"/>
+<text x="20" y="32" font-family="'Segoe UI', Inter, 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f1f5f9" text-anchor="start" letter-spacing="0.3" >活跃曲线</text>
+<rect x="128.0" y="23" width="614.2" height="1.6" rx=".8" fill="url(#fade)"/>
+<circle cx="128.0" cy="24" r="3" fill="#38bdf8"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" repeatCount="indefinite"/></circle>
+<text x="880" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#8494ad" text-anchor="end" letter-spacing="3" >LAST 28 DAYS</text>
+</svg>

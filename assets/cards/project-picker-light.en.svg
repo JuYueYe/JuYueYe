@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 222" width="430" height="222" role="img">
+<defs>
+  
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+  <linearGradient id="accentV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef4ff"/></linearGradient>
+  <radialGradient id="glow" cx="0.95" cy="0" r="0.7"><stop offset="0" stop-color="#60a5fa" stop-opacity="0.2"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb" stop-opacity="0"/><stop offset=".5" stop-color="#2563eb" stop-opacity="0.07"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient>
+  <clipPath id="clip"><rect width="430" height="222" rx="16"/></clipPath>
+  
+</defs>
+<g clip-path="url(#clip)">
+  <rect width="430" height="222" fill="url(#cardbg)"/>
+  <rect width="430" height="222" fill="url(#glow)"/>
+  
+  
+    <rect width="430" height="3" fill="url(#accent)"/>
+    <g transform="translate(28 26)"><rect width="40" height="40" rx="11" fill="url(#accent)"/><g fill="#ffffff"><rect x="10" y="9" width="8" height="22" rx="2"/><rect x="22" y="9" width="8" height="14" rx="2"/></g></g>
+    <text x="82" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#2563eb" text-anchor="start" letter-spacing="0" >dsh-personal-model-picker</text>
+    <text x="82" y="63" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="12" font-weight="400" fill="#64748b" text-anchor="start" letter-spacing="0" >github.com/JuYueYe</text>
+    <text x="28" y="110" font-family="'Segoe UI', Inter, 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" letter-spacing="0" >Compact dual-column model picker</text>
+    <text x="28" y="139" font-family="'Segoe UI', Inter, 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748b" text-anchor="start" letter-spacing="0" >Providers on the left, models on the right;</text>
+    <text x="28" y="160" font-family="'Segoe UI', Inter, 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748b" text-anchor="start" letter-spacing="0" >the trigger shows the active model and effort.</text>
+    <rect x="28" y="176" width="94.0" height="24" rx="12" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-opacity="0.26"/><text x="75.0" y="192" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle" letter-spacing="0" >JavaScript</text><rect x="130" y="176" width="94.0" height="24" rx="12" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-opacity="0.26"/><text x="177.0" y="192" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle" letter-spacing="0" >DSH Plugin</text><rect x="232" y="176" width="36.4" height="24" rx="12" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-opacity="0.26"/><text x="250.2" y="192" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle" letter-spacing="0" >UI</text>
+    <text x="402" y="195" font-family="'Segoe UI', Inter, 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#2563eb" text-anchor="end" letter-spacing="0" >↗</text>
+  <rect x="-160" y="0" width="110" height="222" fill="url(#sweep)" transform="skewX(-20)">
+    <animate attributeName="x" values="-160;590;590" keyTimes="0;.32;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+</g>
+<rect x=".75" y=".75" width="428.5" height="220.5" rx="15.5" fill="none" stroke="#2563eb" stroke-opacity="0.16" stroke-width="1.5"/>
+</svg>

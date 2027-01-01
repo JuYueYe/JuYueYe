@@ -31,7 +31,7 @@ jobs:
 
       - name: Commit changes
         run: |
-          git add assets/cards
+          git add -A assets/cards
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0

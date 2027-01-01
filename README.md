@@ -3,40 +3,22 @@
 </p>
 
 <p align="center">
-  <img src="./assets/banner.png" alt="JuYueYe Banner" width="100%" />
+  <img src="./assets/cards/hero.svg" alt="JuYueYe" width="100%" />
 </p>
 
 <p align="center">
-  <img src="./assets/cards/intro.svg" alt="你好，我是 JuYueYe" width="100%" />
+  <img src="./assets/cards/stack-dark.svg#gh-dark-mode-only" alt="Tech stack" width="100%" /><img src="./assets/cards/stack-light.svg#gh-light-mode-only" alt="Tech stack" width="100%" />
+  <br />
+  <a href="https://github.com/JuYueYe?tab=repositories"><sub><b>查看全部仓库 →</b></sub></a>
 </p>
-
-<div align="center">
-
-<p>
-  <a href="https://github.com/JuYueYe?tab=followers">
-    <img src="https://img.shields.io/github/followers/JuYueYe?label=Followers&style=flat-square&color=7dd3fc&labelColor=0f172a" alt="Followers" />
-  </a>
-  <a href="https://github.com/JuYueYe?tab=repositories">
-    <img src="https://img.shields.io/badge/Explore-My%20Projects-7dd3fc?style=flat-square&labelColor=0f172a" alt="Explore My Projects" />
-  </a>
-</p>
-
-<p>
-  <img src="https://img.shields.io/badge/JavaScript-0f172a?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/HTML5-0f172a?style=flat-square&logo=html5&logoColor=E34F26" alt="HTML5" />
-  <img src="https://img.shields.io/badge/Three.js-0f172a?style=flat-square&logo=threedotjs&logoColor=ffffff" alt="Three.js" />
-  <img src="https://img.shields.io/badge/Node.js-0f172a?style=flat-square&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Python-0f172a?style=flat-square&logo=python&logoColor=3776AB" alt="Python" />
-  <img src="https://img.shields.io/badge/Unity-0f172a?style=flat-square&logo=unity&logoColor=ffffff" alt="Unity" />
-</p>
-
-</div>
-
-### ✨ 重点项目
 
 <p align="center">
-  <a href="https://github.com/JuYueYe/dsh-personal-model-picker"><img width="49%" src="./assets/cards/project-picker.svg" alt="dsh-personal-model-picker" /></a>
-  <a href="https://github.com/JuYueYe/dsh-reasoning-effort"><img width="49%" src="./assets/cards/project-effort.svg" alt="dsh-reasoning-effort" /></a>
+  <img src="./assets/cards/h-projects-dark.svg#gh-dark-mode-only" alt="重点项目" width="100%" /><img src="./assets/cards/h-projects-light.svg#gh-light-mode-only" alt="重点项目" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/JuYueYe/dsh-personal-model-picker"><img src="./assets/cards/project-picker-dark.svg#gh-dark-mode-only" alt="dsh-personal-model-picker" width="405" /><img src="./assets/cards/project-picker-light.svg#gh-light-mode-only" alt="dsh-personal-model-picker" width="405" /></a>
+  <a href="https://github.com/JuYueYe/dsh-reasoning-effort"><img src="./assets/cards/project-effort-dark.svg#gh-dark-mode-only" alt="dsh-reasoning-effort" width="405" /><img src="./assets/cards/project-effort-light.svg#gh-light-mode-only" alt="dsh-reasoning-effort" width="405" /></a>
 </p>
 
 <details>
@@ -49,24 +31,30 @@
   </ul>
 </details>
 
-### 📊 数据统计
-
 <p align="center">
-  <img src="./assets/cards/stats.svg" alt="GitHub 数据统计" width="100%" />
-</p>
-
-### 📈 活跃曲线
-
-<p align="center">
-  <img src="./assets/cards/activity.svg" alt="近 30 天活跃度" width="100%" />
-</p>
-
-### 🐍 贡献贪吃蛇
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/JuYueYe/JuYueYe/output/snake.svg" alt="贡献贪吃蛇" width="100%" />
+  <img src="./assets/cards/h-stats-dark.svg#gh-dark-mode-only" alt="数据统计" width="100%" /><img src="./assets/cards/h-stats-light.svg#gh-light-mode-only" alt="数据统计" width="100%" />
 </p>
 
 <p align="center">
-  <img src="./assets/footer.png" alt="Small ideas, slowly blooming." width="100%" />
+  <img src="./assets/cards/stats-dark.svg#gh-dark-mode-only" alt="数据统计" width="100%" /><img src="./assets/cards/stats-light.svg#gh-light-mode-only" alt="数据统计" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/cards/h-activity-dark.svg#gh-dark-mode-only" alt="活跃曲线" width="100%" /><img src="./assets/cards/h-activity-light.svg#gh-light-mode-only" alt="活跃曲线" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/cards/activity-dark.svg#gh-dark-mode-only" alt="活跃曲线" width="100%" /><img src="./assets/cards/activity-light.svg#gh-light-mode-only" alt="活跃曲线" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/cards/h-snake-dark.svg#gh-dark-mode-only" alt="贡献贪吃蛇" width="100%" /><img src="./assets/cards/h-snake-light.svg#gh-light-mode-only" alt="贡献贪吃蛇" width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/JuYueYe/JuYueYe/output/snake-dark.svg#gh-dark-mode-only" alt="贡献贪吃蛇" width="100%" /><img src="https://raw.githubusercontent.com/JuYueYe/JuYueYe/output/snake-light.svg#gh-light-mode-only" alt="贡献贪吃蛇" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/cards/footer-dark.svg#gh-dark-mode-only" alt="Small ideas, slowly blooming." width="100%" /><img src="./assets/cards/footer-light.svg#gh-light-mode-only" alt="Small ideas, slowly blooming." width="100%" />
 </p>
